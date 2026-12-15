@@ -1,0 +1,41 @@
+<group name="local,syslog,sshd,">
+  <rule id="100001" level="15">
+    <match>Ataque_PoC</match>
+    <description>POC IFRN: Simulacao de Ataque Critico Detetada!</description>
+  </rule>
+
+  <!-- 1. Login SSH direto como root -->
+  <rule id="100010" level="12">
+    <if_sid>5715</if_sid>
+    <match>for root from</match>
+    <description>Login SSH direto com a conta root detetado!</description>
+  </rule>
+
+  <!-- 2. Modificacao do ficheiro sshd_config -->
+  <rule id="100011" level="12">
+    <if_sid>550, 553, 554</if_sid>
+    <match>/etc/ssh/sshd_config</match>
+    <description>Alteracao critica no ficheiro de configuracao do SSH (sshd_config)!</description>
+  </rule>
+
+  <!-- 3. Ferramentas de rede ou reconhecimento via sudo -->
+  <rule id="100012" level="10">
+    <if_sid>5402</if_sid>
+    <match>/nc |nmap|ncat|netcat|tcpdump</match>
+    <description>Ferramenta de rede ou reconhecimento executada via sudo!</description>
+  </rule>
+
+  <!-- 4. Permissoes inseguras (chmod 777) via sudo -->
+  <rule id="100013" level="10">
+    <if_sid>5402</if_sid>
+    <match>chmod 777|chmod -R 777</match>
+    <description>Permissao insegura (chmod 777) aplicada via sudo!</description>
+  </rule>
+
+  <!-- 5. Parada ou desativacao de servicos via sudo -->
+  <rule id="100014" level="10">
+    <if_sid>5402</if_sid>
+    <match>systemctl stop|systemctl disable|service docker stop|service ssh stop</match>
+    <description>Servico critico parado ou desativado via sudo!</description>
+  </rule>
+</group>
