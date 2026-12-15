@@ -1,0 +1,30 @@
+# Variáveis de ambiente e credenciais
+.env
+*.env
+*password*
+*secret*
+*token*
+
+# Certificados e chaves privadas (SSL/TLS, SSH, Wazuh)
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+certs/
+ssl/
+
+# Logs e backups locais
+*.log
+*.bak
+*.backup
+*.sql
+*.tar.gz
+*.zip
+
+# Arquivos temporários e do sistema
+.DS_Store
+Thumbs.db
+*.swp
+*~
